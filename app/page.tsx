@@ -168,13 +168,12 @@ export default function Home() {
   const handleRefreshVault = async () => {
     if(!vaultAddress) return;
     setIsRefreshing(true);
-    // تحديث كل البيانات دفعة واحدة
     await Promise.all([
       refetchReleasable(),
       refetchStart(),
       refetchDuration()
     ]);
-    setTimeout(() => setIsRefreshing(false), 800); // تأخير بسيط للجمالية
+    setTimeout(() => setIsRefreshing(false), 800); 
   };
 
   const calculateProgress = () => {
@@ -194,8 +193,13 @@ export default function Home() {
     <main className="min-h-screen bg-[#0F172A] text-white font-sans selection:bg-yellow-500/30 pb-20">
       <nav className="border-b border-gray-800 bg-[#1E293B]/50 backdrop-blur-md sticky top-0 z-10">
         <div className="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <span className="text-2xl">🛡️</span>
+          <div className="flex items-center gap-3">
+            {/* UPDATED LOGO HERE */}
+            <img 
+              src="/logo.png" 
+              alt="Kii Vesting Logo" 
+              className="w-10 h-10 object-contain hover:scale-110 transition-transform" 
+            />
             <div>
               <h1 className="text-xl font-bold bg-gradient-to-r from-yellow-400 to-yellow-600 bg-clip-text text-transparent">
                 Kii Vesting Portal
@@ -249,7 +253,6 @@ export default function Home() {
                   <label className="block text-xs font-semibold text-gray-400 uppercase mb-2">Vault Address</label>
                   <div className="flex gap-2">
                     <input type="text" placeholder="Select from history or paste address..." className="w-full p-4 bg-[#0F172A] border border-gray-700 rounded-xl focus:border-yellow-500 outline-none font-mono text-sm" value={vaultAddress} onChange={(e) => setVaultAddress(e.target.value)} />
-                    {/* زر تحديث جديد مع حركة دوران */}
                     <button 
                       onClick={handleRefreshVault} 
                       className={`bg-gray-700 px-4 rounded-xl hover:bg-gray-600 transition-all ${isRefreshing ? 'animate-spin bg-yellow-500 text-black' : 'text-gray-300'}`}
@@ -285,7 +288,6 @@ export default function Home() {
                     </p>
                   </div>
                   <button 
-                    // FIX: Replaced 0n with BigInt(0)
                     disabled={!releasableAmount || releasableAmount === BigInt(0) || isReleasing || isClaimConfirming}
                     onClick={() => releaseTokens({ address: vaultAddress as `0x${string}`, abi: VESTING_WALLET_ABI, functionName: 'release' })}
                     className="px-6 py-3 rounded-lg font-bold text-black bg-gradient-to-r from-green-400 to-green-600 hover:from-green-300 disabled:opacity-50 shadow-lg shadow-green-900/20"
@@ -296,7 +298,7 @@ export default function Home() {
                 {isClaimSuccess && <div className="p-3 bg-green-500/10 border border-green-500/30 rounded-lg text-center text-green-400 text-sm">Success! Tokens claimed to beneficiary.</div>}
               </div>
 
-              {/* 2. VAULT FINDER (RESTORED) */}
+              {/* 2. VAULT FINDER */}
               <div className="bg-[#1E293B] p-8 rounded-2xl border border-gray-700 shadow-xl relative overflow-hidden">
                  <div className="absolute top-0 right-0 w-32 h-32 bg-yellow-500/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
                  <h2 className="text-sm font-bold uppercase text-gray-400 mb-4 tracking-wider relative z-10">🔍 Search Other Wallets</h2>
