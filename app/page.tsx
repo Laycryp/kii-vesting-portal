@@ -285,7 +285,8 @@ export default function Home() {
                     </p>
                   </div>
                   <button 
-                    disabled={!releasableAmount || releasableAmount === 0n || isReleasing || isClaimConfirming}
+                    // FIX: Replaced 0n with BigInt(0)
+                    disabled={!releasableAmount || releasableAmount === BigInt(0) || isReleasing || isClaimConfirming}
                     onClick={() => releaseTokens({ address: vaultAddress as `0x${string}`, abi: VESTING_WALLET_ABI, functionName: 'release' })}
                     className="px-6 py-3 rounded-lg font-bold text-black bg-gradient-to-r from-green-400 to-green-600 hover:from-green-300 disabled:opacity-50 shadow-lg shadow-green-900/20"
                   >
